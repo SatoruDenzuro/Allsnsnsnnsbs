@@ -1,0 +1,190 @@
+-- Xóa giao diện cũ nếu có để tránh trùng lặp
+if game.CoreGui:FindFirstChild("FoxnameMobileUI") then
+    game.CoreGui.FoxnameMobileUI:Destroy()
+end
+
+-- Tạo ScreenGui chính
+local FoxnameUI = Instance.new("ScreenGui")
+FoxnameUI.Name = "FoxnameMobileUI"
+FoxnameUI.Parent = game.CoreGui
+FoxnameUI.ResetOnSpawn = false
+
+-- TẠO NÚT TRÒN DI CHUYỂN (MINI BUTTON)
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = FoxnameUI
+ToggleButton.Position = UDim2.new(0.1, 0, 0.2, 0)
+ToggleButton.Size = UDim2.new(0, 60, 0, 60)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+ToggleButton.Text = "FOX"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 18
+
+local UICorner_Btn = Instance.new("UICorner")
+UICorner_Btn.CornerRadius = UDim.new(1, 0)
+UICorner_Btn.Parent = ToggleButton
+
+-- TẠO KHUNG MENU CHÍNH (Trả về dạng Frame nền tối để tránh lỗi trống trơn)
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = FoxnameUI
+MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainFrame.Size = UDim2.new(0, 350, 0, 300)
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25) -- Màu nền tối mượt mà
+MainFrame.Visible = false
+MainFrame.Active = true
+
+local UICorner_Main = Instance.new("UICorner")
+UICorner_Main.CornerRadius = UDim.new(0, 10)
+UICorner_Main.Parent = MainFrame
+
+-- TẠO LOGO NINJA (Tách riêng biệt hình ảnh ID của ông lên phía trên)
+local LogoNinja = Instance.new("ImageLabel")
+LogoNinja.Name = "LogoNinja"
+LogoNinja.Parent = MainFrame
+LogoNinja.AnchorPoint = Vector2.new(0.5, 0.5)
+LogoNinja.Position = UDim2.new(0.5, 0, 0, 0) -- Nằm chính giữa rìa trên menu
+LogoNinja.Size = UDim2.new(0, 65, 0, 65)
+LogoNinja.Image = "rbxassetid://11818627075" -- ID ảnh của ông
+LogoNinja.BackgroundTransparency = 1
+LogoNinja.ZIndex = 5 -- Đảm bảo logo luôn hiển thị trên cùng không bị che khuất
+
+-- Tiêu đề Menu
+local Title = Instance.new("TextLabel")
+Title.Parent = MainFrame
+Title.Position = UDim2.new(0, 0, 0, 20) -- Đẩy nhẹ tiêu đề xuống dưới logo một chút cho đẹp
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+Title.Text = "      TONG HOP SCRIPT FOXNAME"
+Title.TextColor3 = Color3.fromRGB(255, 100, 0)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 18
+
+local UICorner_Title = Instance.new("UICorner")
+UICorner_Title.CornerRadius = UDim.new(0, 10)
+UICorner_Title.Parent = Title
+
+-- Tên Tab hiển thị
+local TabLabel = Instance.new("TextLabel")
+TabLabel.Parent = MainFrame
+TabLabel.Position = UDim2.new(0, 10, 0, 65)
+TabLabel.Size = UDim2.new(1, -20, 0, 25)
+TabLabel.BackgroundTransparency = 1
+TabLabel.Text = "[ Tab: Tong hop foxname ]"
+TabLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+TabLabel.TextXAlignment = Enum.TextXAlignment.Left
+TabLabel.Font = Enum.Font.SourceSansItalic
+TabLabel.TextSize = 14
+
+-- CÁC NÚT BẤM CHỨC NĂNG GỐC VẸN TOÀN
+-- Nút 1: Foxname Loader
+local Btn1 = Instance.new("TextButton")
+Btn1.Parent = MainFrame
+Btn1.Position = UDim2.new(0, 15, 0, 100)
+Btn1.Size = UDim2.new(1, -30, 0, 50)
+Btn1.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Btn1.Text = "Foxname (99NIGHT,S.Z.A,MM2,KAT,DEAD RAILS,PLS DONATE,GUN GROUNDS FFA)"
+Btn1.TextColor3 = Color3.fromRGB(255, 255, 255)
+Btn1.TextWrapped = true
+Btn1.Font = Enum.Font.SourceSansBold
+Btn1.TextSize = 14
+
+local UICorner_B1 = Instance.new("UICorner")
+UICorner_B1.CornerRadius = UDim.new(0, 6)
+UICorner_B1.Parent = Btn1
+
+Btn1.MouseButton1Click:Connect(function()
+    loadstring(game:HttpGet("https://foxname.top/loader"))()
+end)
+
+-- Nút 2: Foxname AUTO FARM
+local Btn2 = Instance.new("TextButton")
+Btn2.Parent = MainFrame
+Btn2.Position = UDim2.new(0, 15, 0, 165)
+Btn2.Size = UDim2.new(1, -30, 0, 50)
+Btn2.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Btn2.Text = "Foxname AUTO FARM (AUTO FARM DEAD RAILS)(AUTO FARM DAY 99NIGHT)"
+Btn2.TextColor3 = Color3.fromRGB(255, 255, 255)
+Btn2.TextWrapped = true
+Btn2.Font = Enum.Font.SourceSansBold
+Btn2.TextSize = 14
+
+local UICorner_B2 = Instance.new("UICorner")
+UICorner_B2.CornerRadius = UDim.new(0, 6)
+UICorner_B2.Parent = Btn2
+
+Btn2.MouseButton1Click:Connect(function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {Title = "Foxname Hub", Text = "Dang kich hoat Auto Farm...", Duration = 3})
+    loadstring(game:HttpGet("https://foxname.top/autofarm"))()
+end)
+
+-- Nút 3: COPY SCRIPT AUTO FARM
+local Btn3 = Instance.new("TextButton")
+Btn3.Parent = MainFrame
+Btn3.Position = UDim2.new(0, 15, 0, 230)
+Btn3.Size = UDim2.new(1, -30, 0, 50)
+Btn3.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+Btn3.Text = "COPY SCRIPT AUTO FARM"
+Btn3.TextColor3 = Color3.fromRGB(0, 255, 150)
+Btn3.Font = Enum.Font.SourceSansBold
+Btn3.TextSize = 16
+
+local UICorner_B3 = Instance.new("UICorner")
+UICorner_B3.CornerRadius = UDim.new(0, 6)
+UICorner_B3.Parent = Btn3
+
+Btn3.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard('loadstring(game:HttpGet("https://foxname.top/autofarm"))()')
+        Btn3.Text = "DA COPY THANH CONG!"
+        task.wait(2)
+        Btn3.Text = "COPY SCRIPT AUTO FARM"
+    else
+        Btn3.Text = "Executor khong ho tro sao chep!"
+    end
+end)
+
+-- HÀM DI CHUYỂN (DRAG FUNCTION) ĐỘC LẬP MƯỢT MÀ
+local UserInputService = game:GetService("UserInputService")
+
+local function makeDraggable(guiObject)
+    local dragging = false
+    local dragInput, dragStart, startPos
+
+    guiObject.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = guiObject.Position
+            
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                end
+            end)
+        end
+    end)
+    
+    guiObject.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            dragInput = input
+        end
+    end)
+    
+    UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local delta = input.Position - dragStart
+            guiObject.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+end
+
+-- Kích hoạt đóng mở và kéo thả độc lập cho từng UI
+ToggleButton.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+
+makeDraggable(MainFrame)
+makeDraggable(ToggleButton)
